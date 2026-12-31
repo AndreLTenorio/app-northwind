@@ -1,0 +1,5 @@
+{
+ "supportedIntents":["login","search-match","search-empty","pagination","logout","permissions-ui"],
+ "safeIntents":["login","search-match","search-empty","pagination","logout","permissions-ui"],
+ "oracleContains":{"login":"tabela","search-match":"nomes","search-empty":"Nenhum produto","pagination":"Indicador","logout":"login","permissions-ui":"desabilitados"}
+}
