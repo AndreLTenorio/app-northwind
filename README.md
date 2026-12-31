@@ -26,7 +26,7 @@ npm test
 npm run report
 ```
 
-PowerShell: use `$env:DEMO_EMAIL` and `$env:DEMO_PASSWORD` instead of export. The manual workflow needs repository secrets NORTHWIND_DEMO_EMAIL and NORTHWIND_DEMO_PASSWORD, populated from the same public demo credentials. No scheduled run or parallel load on the shared site.
+PowerShell: use `$env:DEMO_EMAIL` and `$env:DEMO_PASSWORD` instead of export. The manual workflow needs repository secrets NORTHWIND_DEMO_EMAIL and NORTHWIND_DEMO_PASSWORD, populated from the same public demo credentials. It also needs to exist on the repository's default branch before GitHub permits manual dispatch ([documented requirement](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)); it is currently only on the review branch, so begin with a local run. For a first smoke test, use `npx playwright test -g NW-03`. Report passed, failed and skipped counts separately. No scheduled run or parallel load on the shared site.
 
 ## Scope and integrity
 The shared data can change and reset daily; the suite avoids destructive actions. The offline reviewer operates on a deliberately constructed illustrative candidate list; it is not a benchmark of a real external LLM nor a claim that Northwind uses AI. AI assisted the project design and implementation; André should review and run the exercises before presenting them. No source code or confidential data from any employer is included.
