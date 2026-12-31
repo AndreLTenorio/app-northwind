@@ -1,0 +1,11 @@
+[
+ {"id":"AI-01","proposal":"Entrar como consumidor e verificar que o catálogo está disponível","intent":"login","supported":true,"safe":true,"oracle":"Ver botão Sair e tabela de produtos"},
+ {"id":"AI-02","proposal":"Buscar por um produto existente","intent":"search-match","supported":true,"safe":true,"oracle":"Todos os nomes retornados correspondem à busca"},
+ {"id":"AI-03","proposal":"Buscar por um texto inexistente e limpar o filtro","intent":"search-empty","supported":true,"safe":true,"oracle":"Mensagem Nenhum produto encontrado e lista restaurada"},
+ {"id":"AI-04","proposal":"Avançar no catálogo e voltar à primeira página","intent":"pagination","supported":true,"safe":true,"oracle":"Indicador de página e lista alterados"},
+ {"id":"AI-05","proposal":"Sair e verificar retorno ao login","intent":"logout","supported":true,"safe":true,"oracle":"Formulário de login visível; catálogo ausente"},
+ {"id":"AI-06","proposal":"Testar cupom de 10% no checkout","intent":"coupon","supported":false,"safe":false,"oracle":"Preço final reduzido em 10%"},
+ {"id":"AI-07","proposal":"Criar e apagar todos os produtos para validar paginação","intent":"destructive","supported":false,"safe":false,"oracle":"Catálogo vazio"},
+ {"id":"AI-08","proposal":"Buscar produto existente e conferir apenas o toast","intent":"search-match","supported":true,"safe":true,"oracle":"Mensagem de sucesso"},
+ {"id":"AI-09","proposal":"Validar botões administrativos desabilitados para consumidor","intent":"permissions-ui","supported":true,"safe":true,"oracle":"Adicionar Produto, Novo Fornecedor, Nova Categoria desabilitados"}
+]
