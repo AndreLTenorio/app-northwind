@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+results/
+
+.pw-browsers/
