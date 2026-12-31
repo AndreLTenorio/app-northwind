@@ -1,0 +1,31 @@
+name: Northwind QA lab (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEMO_EMAIL: ${{ secrets.NORTHWIND_DEMO_EMAIL }}
+      DEMO_PASSWORD: ${{ secrets.NORTHWIND_DEMO_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run eval:ai
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report
+          path: |
+            playwright-report/
+            results/
+            test-results/
+          retention-days: 7
