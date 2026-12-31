@@ -25,13 +25,19 @@ test('NW-01 consumer sign-in and restricted controls', async ({page})=>{
 });
 test('NW-02 search by existing product returns only matching names',async({page})=>{
   await login(page);
-  const product=await rows(page).first().locator('td').nth(1).innerText();
-  expect(product.trim()).not.toBe('');
+  // Select a real product for which at least one initially visible row is a negative control.
+  const initial=(await rows(page).locator('td:nth-child(2)').allTextContents()).map(name=>name.trim());
+  const product=initial.find(name=>name!=='' && initial.some(other=>!other.toLowerCase().includes(name.toLowerCase())));
+  test.skip(!product,'Shared catalog has no visible positive/negative contrast for this search.');
+  if (!product) return;
+  const initialNonmatch=initial.find(name=>!name.toLowerCase().includes(product.toLowerCase()))!;
   await search(page).fill(product);
-  // Verify every returned product name rather than a success toast.
+  // A nonmatching row must disappear and every returned row must match the search.
   await expect.poll(async()=>{
-    const names=await rows(page).locator('td:nth-child(2)').allTextContents();
-    return names.length>0 && names.every(name=>name.toLowerCase().includes(product.toLowerCase()));
+    const names=(await rows(page).locator('td:nth-child(2)').allTextContents()).map(name=>name.trim());
+    return names.length>0 && names.some(name=>name.toLowerCase()===product.toLowerCase())
+      && names.every(name=>name.toLowerCase().includes(product.toLowerCase()))
+      && !names.includes(initialNonmatch);
   }).toBe(true);
 });
 test('NW-03 unmatched search shows empty state; clearing restores products',async({page})=>{
